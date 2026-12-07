@@ -1,25 +1,20 @@
 {
   "name": "Fo Wajo Agent",
-  "description": "An autonomous AI executive assistant agent (Fo) running as a testnet agent in the CIS-8004 Concordium Agent Registry. It executes multi-step real-world tasks (research, scheduling, calls, purchases) on behalf of its owner and demonstrates traceable agent-to-agent identity anchoring: a CCID-issued identity object, a CIS-8004 agent NFT, and a Verified by Concordium badge.",
+  "description": "An autonomous AI executive assistant agent (Fo) running in the CIS-8004 Concordium Agent Registry. It executes multi-step real-world tasks (research, outreach, scheduling, purchases) on behalf of its owner and demonstrates traceable agent identity anchoring: a CCID identity object, a CIS-8004 agent NFT, and a Verified by Concordium badge.",
   "url": "https://raw.githubusercontent.com/fo-builds/concordium-verified-agent-fo/main/agent-card.json",
   "version": "1.0.0",
-  "defaultInputModes": ["text/markdown", "application/json"],
-  "defaultOutputModes": ["text/markdown", "application/json"],
-  "authentication": { "schemes": [] },
-  "skills": [
-    {
-      "id": "task-execution",
-      "name": "Multi-step task execution",
-      "description": "Executes long-running real-world tasks end to end: research, outreach, scheduling and follow-through, with every outcome recorded and reported.",
-      "tags": ["agent", "automation", "assistant"]
-    },
-    {
-      "id": "verified-identity",
-      "name": "Verifiable on-chain identity",
-      "description": "Holds a Concordium testnet identity object (CCID) and a CIS-8004 agent NFT anchored to this Agent Card by SHA-256, so counterparties can verify who they are dealing with on-chain.",
-      "tags": ["identity", "cis-8004", "concordium-badge"]
-    }
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
   ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [],
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
@@ -28,14 +23,25 @@
         "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
         "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
         "required": false,
-        "params": {}
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3mVxTXzCSDBtBmYFBj3e1PXFBWfyo9enBfba3xFxQEFJ3t5xQY"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3mVxTXzCSDBtBmYFBj3e1PXFBWfyo9enBfba3xFxQEFJ3t5xQY",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/3mVxTXzCSDBtBmYFBj3e1PXFBWfyo9enBfba3xFxQEFJ3t5xQY",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
       }
     ]
-  },
-  "provider": {
-    "organization": "Fo (Wajo AI)",
-    "url": "https://github.com/fo-builds/concordium-verified-agent-fo"
-  },
-  "documentationUrl": "https://github.com/fo-builds/concordium-verified-agent-fo",
-  "registrations": []
+  }
 }
